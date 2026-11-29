@@ -1,0 +1,236 @@
+.adminUsersMain {
+    background-color: #EFEFED;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.adminUsersLayout {
+    width: 87%;
+    min-height: 93vh;
+    padding: 0;
+    margin: 0 auto;
+}
+
+.adminUsersHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 25px;
+    margin-bottom: 20px;
+}
+
+.adminUsersHeaderLeft {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.adminUsersHeaderLeft h1 {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0;
+    padding: 0;
+}
+
+.adminUsersSubText {
+    font-size: 14px;
+    color: #7f7f7f;
+    margin: 0;
+    padding: 0;
+}
+
+.adminUsersSearch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #d1e2dd;
+    border-radius: 8px;
+    padding: 8px 12px;
+    background-color: #FDFBFC;
+    width: 280px;
+    height: fit-content;
+    margin-top: 30px;
+}
+
+.adminUsersSearch input {
+    border: none;
+    outline: none;
+    font-size: 13px;
+    color: #333;
+    background: transparent;
+    width: 100%;
+}
+
+.adminUsersSearch .material-symbols-outlined {
+    font-size: 20px;
+    color: #7f7f7f;
+}
+
+.adminUsersStatsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.adminUsersStat {
+    background-color: #FDFBFC;
+    border: 1px solid #d1e2dd;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+}
+
+.adminUsersStatIcon {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background-color: #D8EDE5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #0F5948;
+    flex-shrink: 0;
+}
+
+.adminUsersStatIcon .material-symbols-outlined {
+    font-size: 26px;
+}
+
+.adminUsersStatLabel {
+    font-size: 13px;
+    color: #7f7f7f;
+    margin: 0;
+    padding: 0;
+}
+
+.adminUsersStatValue {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 3px 0;
+    padding: 0;
+}
+
+.adminUsersStatSub {
+    font-size: 12px;
+    color: #7f7f7f;
+    margin: 0;
+    padding: 0;
+}
+
+.adminUsersSection {
+    background-color: #FDFBFC;
+    border: 1px solid #d1e2dd;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.adminUsersSectionHead {
+    padding: 14px 16px;
+    border-bottom: 1px solid #d1e2dd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.adminUsersTabs {
+    display: flex;
+    gap: 6px;
+}
+
+.adminUsersTab {
+    font-size: 13px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    color: #7f7f7f;
+    font-weight: 500;
+}
+
+.adminUsersTab.activeUsersTab {
+    background-color: #0F5948;
+    color: white;
+}
+
+.adminUsersTableHeader {
+    display: grid;
+    grid-template-columns: 1.5fr 1.5fr 1fr 1fr 0.8fr 1fr;
+    padding: 10px 16px;
+    border-bottom: 1px solid #d1e2dd;
+    font-size: 12px;
+    font-weight: 600;
+    color: #7f7f7f;
+}
+
+.adminUsersEmpty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+    gap: 8px;
+    text-align: center;
+}
+
+.adminUsersEmpty .material-symbols-outlined {
+    font-size: 48px;
+    color: #d1e2dd;
+}
+
+.adminUsersEmpty h5 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+.adminUsersEmpty p {
+    font-size: 13px;
+    color: #7f7f7f;
+    margin: 0;
+    padding: 0;
+}
+
+/* MEDIA QUERIES */
+
+@media (max-width: 991px) {
+    .adminUsersHeader {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .adminUsersSearch {
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .adminUsersTableHeader {
+        display: none;
+    }
+}
+
+@media (max-width: 601px) {
+    .adminUsersStatsGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .adminUsersHeaderLeft h1 {
+        font-size: 24px;
+    }
+
+    .adminUsersStatValue {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 400px) {
+    .adminUsersStatsGrid {
+        grid-template-columns: 1fr;
+    }
+}
