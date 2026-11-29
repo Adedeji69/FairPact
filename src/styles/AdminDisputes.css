@@ -1,0 +1,232 @@
+.adminDisputesMain {
+    background-color: #EFEFED;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.adminDisputesLayout {
+    width: 87%;
+    min-height: 93vh;
+    padding: 0;
+    margin: 0 auto;
+}
+
+.adminDisputesHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 25px;
+    margin-bottom: 20px;
+}
+
+.adminDisputesHeaderLeft {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.adminDisputesHeaderLeft h1 {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0;
+    padding: 0;
+}
+
+.adminDisputesSubText {
+    font-size: 14px;
+    color: #7f7f7f;
+    margin: 0;
+    padding: 0;
+}
+
+.adminDisputesSearch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #d1e2dd;
+    border-radius: 8px;
+    padding: 8px 12px;
+    background-color: #FDFBFC;
+    width: 280px;
+    height: fit-content;
+    margin-top: 30px;
+}
+
+.adminDisputesSearch input {
+    border: none;
+    outline: none;
+    font-size: 13px;
+    color: #333;
+    background: transparent;
+    width: 100%;
+}
+
+.adminDisputesSearch .material-symbols-outlined {
+    font-size: 20px;
+    color: #7f7f7f;
+}
+
+.adminDisputesStatsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.adminDisputesStat {
+    background-color: #FDFBFC;
+    border: 1px solid #d1e2dd;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+}
+
+.adminDisputesStatIcon {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background-color: #D8EDE5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #0F5948;
+    flex-shrink: 0;
+}
+
+.adminDisputesStatIcon .material-symbols-outlined {
+    font-size: 26px;
+}
+
+.adminDisputesStatLabel {
+    font-size: 13px;
+    color: #7f7f7f;
+    margin: 0;
+    padding: 0;
+}
+
+.adminDisputesStatValue {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 3px 0;
+    padding: 0;
+}
+
+.adminDisputesStatSub {
+    font-size: 12px;
+    color: #7f7f7f;
+    margin: 0;
+    padding: 0;
+}
+
+.adminDisputesSection {
+    background-color: #FDFBFC;
+    border: 1px solid #d1e2dd;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.adminDisputesSectionHead {
+    padding: 14px 16px;
+    border-bottom: 1px solid #d1e2dd;
+}
+
+.adminDisputesTabs {
+    display: flex;
+    gap: 6px;
+}
+
+.adminDisputesTab {
+    font-size: 13px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    color: #7f7f7f;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.adminDisputesTab.activeDisputesTab {
+    background-color: #0F5948;
+    color: white;
+}
+
+.adminDisputesTableHeader {
+    display: grid;
+    grid-template-columns: 0.7fr 0.7fr 1.3fr 0.8fr 0.8fr 0.8fr 0.8fr 0.8fr;
+    padding: 10px 16px;
+    border-bottom: 1px solid #d1e2dd;
+    font-size: 12px;
+    font-weight: 600;
+    color: #7f7f7f;
+}
+
+.adminDisputesEmpty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+    gap: 8px;
+    text-align: center;
+}
+
+.adminDisputesEmpty .material-symbols-outlined {
+    font-size: 48px;
+    color: #d1e2dd;
+}
+
+.adminDisputesEmpty h5 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+.adminDisputesEmpty p {
+    font-size: 13px;
+    color: #7f7f7f;
+    margin: 0;
+    padding: 0;
+}
+
+@media (max-width: 991px) {
+    .adminDisputesHeader {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .adminDisputesSearch {
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .adminDisputesTableHeader {
+        display: none;
+    }
+}
+
+@media (max-width: 601px) {
+    .adminDisputesStatsGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .adminDisputesHeaderLeft h1 {
+        font-size: 24px;
+    }
+
+    .adminDisputesStatValue {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 400px) {
+    .adminDisputesStatsGrid {
+        grid-template-columns: 1fr;
+    }
+}
