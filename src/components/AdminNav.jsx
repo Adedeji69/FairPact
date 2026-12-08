@@ -12,17 +12,16 @@ const AdminNav = () => {
   const location = useLocation();
 
   const navItems = [
-  { name: "Dashboard", path: "/admin/dashboard" },
-  { name: "Users", path: "/admin/users" },
-  { name: "Escrows", path: "/admin/escrows" },
-  { name: "Disputes", path: "/admin/disputes" },
-  { name: "Partners", path: "/admin/partners" },
-];
+    { name: "Dashboard", path: "/admin/dashboard" },
+    { name: "Users", path: "/admin/users" },
+    { name: "Escrows", path: "/admin/escrows" },
+    { name: "Disputes", path: "/admin/disputes" },
+    { name: "Partners", path: "/admin/partners" },
+  ];
 
   return (
     <Navbar expand="lg" className="dashNav">
       <Container fluid className="dashNavContainer">
-
         <div className="dashLogo">
           <img src={logo} alt="FairPact Logo" />
         </div>
@@ -46,9 +45,15 @@ const AdminNav = () => {
               </Nav.Link>
             ))}
 
-            {/* <Nav.Link href="#" className="dashNavLink d-lg-none">Profile</Nav.Link> */}
-            <Nav.Link href="#" className="dashNavLink d-lg-none">Settings</Nav.Link>
-            <Nav.Link href="#" className="dashNavLink d-lg-none logoutLink">Log Out</Nav.Link>
+            <Nav.Link href="/admin/profile" className="dashNavLink d-lg-none">
+              Profile
+            </Nav.Link>
+            <Nav.Link href="/admin/settings" className="dashNavLink d-lg-none">
+              Settings
+            </Nav.Link>
+            <Nav.Link href="#" className="dashNavLink d-lg-none logoutLink">
+              Log Out
+            </Nav.Link>
           </Nav>
 
           <div className="dashNavRight">
@@ -72,7 +77,9 @@ const AdminNav = () => {
                 <Dropdown.Item href="/admin/profile">Profile</Dropdown.Item>
                 <Dropdown.Item href="/admin/settings">Settings</Dropdown.Item>
                 <Dropdown.Divider />
-                <Dropdown.Item href="#">Log Out</Dropdown.Item>
+                <Dropdown.Item href="#" className="logoutLink">
+                  Log Out
+                </Dropdown.Item>
               </Dropdown.Menu>
             </Dropdown>
 
@@ -82,7 +89,6 @@ const AdminNav = () => {
             </div>
           </div>
         </Navbar.Collapse>
-
       </Container>
     </Navbar>
   );

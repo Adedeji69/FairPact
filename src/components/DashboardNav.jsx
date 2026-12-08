@@ -22,14 +22,13 @@ const DashboardNav = () => {
   return (
     <Navbar expand="lg" className="dashNav">
       <Container fluid className="dashNavContainer">
-
         <div className="dashLogo">
           <img src={logo} alt="FairPact Logo" />
         </div>
 
         <div className="navBell2">
           <span className="material-symbols-outlined">notifications</span>
-          <span className="bellBadge">3</span>
+          <span className="bellBadge">0</span>
         </div>
 
         <Navbar.Toggle aria-controls="dashNavScroll" />
@@ -46,15 +45,21 @@ const DashboardNav = () => {
               </Nav.Link>
             ))}
 
-            <Nav.Link href="#" className="dashNavLink d-lg-none">Profile</Nav.Link>
-            <Nav.Link href="#" className="dashNavLink d-lg-none">Settings</Nav.Link>
-            <Nav.Link href="#" className="dashNavLink d-lg-none logoutLink">Log Out</Nav.Link>
+            <Nav.Link href="/user/profile" className="dashNavLink d-lg-none">
+              Profile
+            </Nav.Link>
+            <Nav.Link href="/user/settings" className="dashNavLink d-lg-none">
+              Settings
+            </Nav.Link>
+            <Nav.Link href="#" className="dashNavLink  d-lg-none logoutLink">
+              Log Out
+            </Nav.Link>
           </Nav>
 
           <div className="dashNavRight">
             <div className="navBell">
               <span className="material-symbols-outlined">notifications</span>
-              <span className="bellBadge">3</span>
+              <span className="bellBadge">0</span>
             </div>
 
             <Dropdown align="end" className="d-none d-lg-block">
@@ -69,10 +74,12 @@ const DashboardNav = () => {
               </Dropdown.Toggle>
 
               <Dropdown.Menu>
-                <Dropdown.Item href="/user/admin">Profile</Dropdown.Item>
+                <Dropdown.Item href="/user/profile">Profile</Dropdown.Item>
                 <Dropdown.Item href="/user/settings">Settings</Dropdown.Item>
                 <Dropdown.Divider />
-                <Dropdown.Item href="#">Log Out</Dropdown.Item>
+                <Dropdown.Item href="#" className="logoutLink">
+                  Log Out
+                </Dropdown.Item>
               </Dropdown.Menu>
             </Dropdown>
 
@@ -82,7 +89,6 @@ const DashboardNav = () => {
             </div>
           </div>
         </Navbar.Collapse>
-
       </Container>
     </Navbar>
   );

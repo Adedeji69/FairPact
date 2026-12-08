@@ -1,0 +1,252 @@
+.adminProfileMain {
+    background-color: #EFEFED;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.adminProfileLayout {
+    width: 87%;
+    min-height: 93vh;
+    padding: 25px 0;
+    margin: 0 auto;
+}
+
+.adminProfileSubText {
+    font-size: 14px;
+    color: #7f7f7f;
+    margin: 8px 0 20px 0;
+    padding: 0;
+}
+
+.adminProfileTwoCol {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.adminProfileSidebar {
+    background-color: #FDFBFC;
+    border: 1px solid #d1e2dd;
+    border-radius: 16px;
+    padding: 20px;
+    height: fit-content;
+}
+
+.adminProfileAvatarSection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #d1e2dd;
+    margin-bottom: 16px;
+}
+
+.adminProfileAvatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: #FCE9E1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #D85A30;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.adminProfileName {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+.adminProfileEmail {
+    font-size: 12px;
+    color: #7f7f7f;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+.adminProfileUploadBtn {
+    background: transparent;
+    border: 1px solid #d1e2dd;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: #0F5948;
+    cursor: pointer;
+    font-weight: 500;
+    margin-top: 4px;
+}
+
+.adminProfileUploadBtn:hover {
+    background-color: #f0f7f4;
+}
+
+.adminProfileBadge {
+    background-color: #FCE9E1;
+    color: #D85A30;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.adminProfileSideNav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.adminProfileSideNavItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #555;
+    font-weight: 500;
+}
+
+.adminProfileSideNavItem .material-symbols-outlined {
+    font-size: 20px;
+}
+
+.adminProfileSideNavItem.activeAdminProfileNav {
+    background-color: #FCE9E1;
+    color: #D85A30;
+    font-weight: 700;
+}
+
+.adminProfileCard {
+    background-color: #FDFBFC;
+    border: 1px solid #d1e2dd;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+}
+
+.adminProfileCardTitle {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0 0 12px 0;
+    padding: 0;
+}
+
+.adminProfileDivider {
+    height: 1px;
+    background-color: #d1e2dd;
+    margin-bottom: 20px;
+}
+
+.adminProfileFormRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.adminProfileFormGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 14px;
+}
+
+.adminProfileFormGroup label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #555;
+}
+
+.adminProfileFormGroup input,
+.adminProfileFormGroup select {
+    padding: 9px 12px;
+    border: 1px solid #d1e2dd;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #1a1a1a;
+    background: #fff;
+    outline: none;
+    width: 100%;
+}
+
+.adminProfileFormGroup input:focus,
+.adminProfileFormGroup select:focus {
+    border-color: #D85A30;
+}
+
+.adminProfileSaveBtn {
+    background-color: #D85A30;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 28px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 4px;
+}
+
+.adminProfileSaveBtn:hover {
+    transform: translateY(-1px);
+}
+
+
+
+@media (max-width: 991px) {
+    .adminProfileTwoCol {
+        grid-template-columns: 1fr;
+    }
+
+    .adminProfileSidebar {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 20px;
+        padding: 16px;
+    }
+
+    .adminProfileAvatarSection {
+        border-bottom: none;
+        border-right: 1px solid #d1e2dd;
+        padding-bottom: 0;
+        padding-right: 20px;
+        margin-bottom: 0;
+    }
+
+    .adminProfileSideNav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+}
+
+@media (max-width: 601px) {
+    .adminProfileFormRow {
+        grid-template-columns: 1fr;
+    }
+
+    .adminProfileSidebar {
+        flex-direction: column;
+    }
+
+    .adminProfileAvatarSection {
+        border-right: none;
+        border-bottom: 1px solid #d1e2dd;
+        padding-bottom: 16px;
+        padding-right: 0;
+        margin-bottom: 16px;
+    }
+}

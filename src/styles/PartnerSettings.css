@@ -1,0 +1,386 @@
+.partnerSettingsMain {
+    background-color: #EFEFED;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.partnerSettingsLayout {
+    width: 87%;
+    min-height: 93vh;
+    padding: 0;
+    margin: 0 auto;
+}
+
+.partnerSettingsTop {
+    margin-top: 25px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.partnerSettingsTop h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0;
+    padding: 0;
+}
+
+.partnerSettingsSub {
+    font-size: 14px;
+    color: #7f7f7f;
+    margin: 0;
+    padding: 0;
+}
+
+.partnerSettingsTwoCol {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.partnerSettingsSidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background-color: #FDFBFC;
+    border: 1px solid #d1e2dd;
+    border-radius: 16px;
+    padding: 12px;
+    height: fit-content;
+}
+
+.partnerSettingsSidebarItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #555;
+    font-weight: 500;
+}
+
+.partnerSettingsSidebarItem .material-symbols-outlined {
+    font-size: 20px;
+}
+
+.partnerSettingsSidebarItem.activePartnerSidebarItem {
+    background-color: #D8EDE5;
+    color: #0F5948;
+    font-weight: 700;
+}
+
+.partnerSettingsSidebarItem.dangerPartnerSidebarItem {
+    color: #c0392b;
+}
+
+.partnerSettingsSidebarItem.dangerPartnerSidebarItem.activePartnerSidebarItem {
+    background-color: #fce9e7;
+    color: #c0392b;
+}
+
+.partnerSettingsCard {
+    background-color: #FDFBFC;
+    border: 1px solid #d1e2dd;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+}
+
+.partnerSettingsCardTitle {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0 0 4px 0;
+    padding: 0;
+}
+
+.partnerSettingsCardSub {
+    font-size: 13px;
+    color: #7f7f7f;
+    margin: 0 0 20px 0;
+    padding: 0;
+}
+
+.partnerSettingsFormGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 14px;
+}
+
+.partnerSettingsFormGroup label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #555;
+}
+
+.partnerSettingsFormGroup input {
+    padding: 9px 12px;
+    border: 1px solid #d1e2dd;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #1a1a1a;
+    background: #fff;
+    outline: none;
+}
+
+.partnerSettingsFormGroup input:focus {
+    border-color: #0F5948;
+}
+
+.partnerSettingsSaveBtn {
+    background-color: #0F6E56;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 28px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.partnerSettingsSaveBtn:hover {
+    transform: translateY(-1px);
+}
+
+.partnerSettingsNotifSection {
+    font-size: 11px;
+    font-weight: 700;
+    color: #7f7f7f;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.partnerSettingsToggleRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid #EBEAE5;
+}
+
+.partnerSettingsToggleRow:last-child {
+    border-bottom: none;
+}
+
+.partnerSettingsToggleInfo h6 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 3px 0;
+    padding: 0;
+}
+
+.partnerSettingsToggleInfo p {
+    font-size: 12px;
+    color: #7f7f7f;
+    margin: 0;
+    padding: 0;
+}
+
+.partnerSettingsToggle {
+    width: 42px;
+    height: 24px;
+    background-color: #d1e2dd;
+    border-radius: 20px;
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s;
+    margin-left: 20px;
+}
+
+.partnerSettingsToggle.partnerToggleOn {
+    background-color: #0F5948;
+}
+
+.partnerSettingsToggleKnob {
+    width: 18px;
+    height: 18px;
+    background-color: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    transition: left 0.2s;
+}
+
+.partnerSettingsToggle.partnerToggleOn .partnerSettingsToggleKnob {
+    left: 21px;
+}
+
+.partnerSettingsDivider {
+    height: 1px;
+    background-color: #d1e2dd;
+    margin: 16px 0;
+}
+
+.partnerSettingsSession {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #d1e2dd;
+}
+
+.partnerSettingsSession:last-child {
+    border-bottom: none;
+}
+
+.partnerSettingsSessionInfo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.partnerSettingsSessionIcon {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background-color: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #555;
+}
+
+.partnerSettingsSessionIcon .material-symbols-outlined {
+    font-size: 20px;
+}
+
+.partnerSettingsSessionName {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+}
+
+.partnerSettingsSessionDetail {
+    font-size: 11px;
+    color: #7f7f7f;
+    margin: 0;
+    padding: 0;
+}
+
+.partnerSettingsCurrentBadge {
+    background-color: #D8EDE5;
+    color: #0F5948;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.partnerSettingsDangerCard {
+    background-color: #fff;
+    border: 1px solid #fce9e7;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+}
+
+.partnerSettingsDangerTitle {
+    font-size: 16px;
+    font-weight: 700;
+    color: #c0392b;
+    margin: 0 0 4px 0;
+    padding: 0;
+}
+
+.partnerSettingsDangerRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #fce9e7;
+    gap: 20px;
+}
+
+.partnerSettingsDangerRow:last-child {
+    border-bottom: none;
+}
+
+.partnerSettingsDangerRow h6 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 4px 0;
+    padding: 0;
+}
+
+.partnerSettingsDangerRow p {
+    font-size: 12px;
+    color: #7f7f7f;
+    margin: 0;
+    padding: 0;
+}
+
+.partnerSettingsDeactivateBtn {
+    background: transparent;
+    border: 1px solid #db5a30;
+    color: #db5a30;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.partnerSettingsDeactivateBtn:hover {
+  background-color: #c0392b;
+  border-color: #c0392b;
+  color: #ffffff;
+}
+
+.partnerSettingsDeleteBtn {
+    background-color: #c0392b;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+@media (max-width: 991px) {
+    .partnerSettingsTwoCol {
+        grid-template-columns: 1fr;
+    }
+
+    .partnerSettingsSidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .partnerSettingsSidebarItem {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 601px) {
+    .partnerSettingsTop h1 {
+        font-size: 22px;
+    }
+
+    .partnerSettingsDangerRow {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .partnerSettingsSidebar{
+        display: flex;
+        flex-direction: column;
+    }
+}

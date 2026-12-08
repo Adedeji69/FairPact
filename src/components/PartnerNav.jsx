@@ -21,7 +21,6 @@ const PartnerNav = () => {
   return (
     <Navbar expand="lg" className="dashNav">
       <Container fluid className="dashNavContainer">
-
         <div className="dashLogo">
           <img src={logo} alt="FairPact Logo" />
         </div>
@@ -45,9 +44,18 @@ const PartnerNav = () => {
               </Nav.Link>
             ))}
 
-            {/* <Nav.Link href="#" className="dashNavLink d-lg-none">Profile</Nav.Link> */}
-            <Nav.Link href="#" className="dashNavLink d-lg-none">Settings</Nav.Link>
-            <Nav.Link href="#" className="dashNavLink d-lg-none logoutLink">Log Out</Nav.Link>
+            <Nav.Link href="/partner/profile" className="dashNavLink d-lg-none">
+              Profile
+            </Nav.Link>
+            <Nav.Link
+              href="/partner/settings"
+              className="dashNavLink d-lg-none"
+            >
+              Settings
+            </Nav.Link>
+            <Nav.Link href="#" className="dashNavLink d-lg-none logoutLink">
+              Log Out
+            </Nav.Link>
           </Nav>
 
           <div className="dashNavRight">
@@ -69,9 +77,11 @@ const PartnerNav = () => {
 
               <Dropdown.Menu>
                 <Dropdown.Item href="/partner/profile">Profile</Dropdown.Item>
-                <Dropdown.Item href="/profile/settings">Settings</Dropdown.Item>
+                <Dropdown.Item href="/partner/settings">Settings</Dropdown.Item>
                 <Dropdown.Divider />
-                <Dropdown.Item href="#">Log Out</Dropdown.Item>
+                <Dropdown.Item href="#" className="logoutLink">
+                  Log Out
+                </Dropdown.Item>
               </Dropdown.Menu>
             </Dropdown>
 
@@ -81,7 +91,6 @@ const PartnerNav = () => {
             </div>
           </div>
         </Navbar.Collapse>
-
       </Container>
     </Navbar>
   );
