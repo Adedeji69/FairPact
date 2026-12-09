@@ -1,0 +1,404 @@
+.userSettingsMain {
+    background-color: #EFEFED;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.userSettingsLayout {
+    width: 87%;
+    min-height: 93vh;
+    padding: 0;
+    margin: 0 auto;
+}
+
+.userSettingsTop {
+    margin-top: 25px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.userSettingsTop h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0;
+    padding: 0;
+}
+
+.userSettingsSub {
+    font-size: 14px;
+    color: #7f7f7f;
+    margin: 0;
+    padding: 0;
+}
+
+.userSettingsTwoCol {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+/* Sidebar */
+.userSettingsSidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background-color: #FDFBFC;
+    border: 1px solid #d1e2dd;
+    border-radius: 16px;
+    padding: 12px;
+    height: fit-content;
+}
+
+.userSettingsSidebarItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #555;
+    font-weight: 500;
+}
+
+.userSettingsSidebarItem .material-symbols-outlined {
+    font-size: 20px;
+}
+
+.userSettingsSidebarItem.activeSidebarItem {
+    background-color: #D8EDE5;
+    color: #0F5948;
+    font-weight: 700;
+}
+
+.userSettingsSidebarItem.dangerSidebarItem {
+    color: #c0392b;
+}
+
+.userSettingsSidebarItem.dangerSidebarItem.activeSidebarItem {
+    background-color: #fce9e7;
+    color: #c0392b;
+}
+
+/* Cards */
+.userSettingsCard {
+    background-color: #FDFBFC;
+    border: 1px solid #d1e2dd;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+}
+
+.userSettingsCardTitle {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0 0 4px 0;
+    padding: 0;
+}
+
+.userSettingsCardSub {
+    font-size: 13px;
+    color: #7f7f7f;
+    margin: 0 0 20px 0;
+    padding: 0;
+}
+
+/* Form */
+.userSettingsFormGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 14px;
+}
+
+.userSettingsFormGroup label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #555;
+}
+
+.userSettingsFormGroup input {
+    padding: 9px 12px;
+    border: 1px solid #d1e2dd;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #1a1a1a;
+    background: #fff;
+    outline: none;
+}
+
+.userSettingsFormGroup input:focus {
+    border-color: #0F5948;
+}
+
+.userSettingsSaveBtn {
+    background-color: #0F6E56;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 28px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 4px;
+}
+
+.userSettingsSaveBtn:hover {
+    transform: translateY(-1px);
+}
+
+/* Notifications */
+.userSettingsNotifSection {
+    font-size: 11px;
+    font-weight: 700;
+    color: #7f7f7f;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.userSettingsToggleRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid #EBEAE5;
+}
+
+.userSettingsToggleRow:last-child {
+    border-bottom: none;
+}
+
+.userSettingsToggleInfo h6 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 3px 0;
+    padding: 0;
+}
+
+.userSettingsToggleInfo p {
+    font-size: 12px;
+    color: #7f7f7f;
+    margin: 0;
+    padding: 0;
+}
+
+.userSettingsToggle {
+    width: 42px;
+    height: 24px;
+    background-color: #d1e2dd;
+    border-radius: 20px;
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s;
+    margin-left: 20px;
+}
+
+.userSettingsToggle.toggleOn {
+    background-color: #0F5948;
+}
+
+.userSettingsToggleKnob {
+    width: 18px;
+    height: 18px;
+    background-color: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    transition: left 0.2s;
+}
+
+.userSettingsToggle.toggleOn .userSettingsToggleKnob {
+    left: 21px;
+}
+
+.userSettingsDivider {
+    height: 1px;
+    background-color: #d1e2dd;
+    margin: 16px 0;
+}
+
+/* Sessions */
+.userSettingsSession {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #d1e2dd;
+}
+
+.userSettingsSession:last-child {
+    border-bottom: none;
+}
+
+.userSettingsSessionInfo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.userSettingsSessionIcon {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background-color: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #555;
+}
+
+.userSettingsSessionIcon .material-symbols-outlined {
+    font-size: 20px;
+}
+
+.userSettingsSessionName {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+}
+
+.userSettingsSessionDetail {
+    font-size: 11px;
+    color: #7f7f7f;
+    margin: 0;
+    padding: 0;
+}
+
+.userSettingsCurrentBadge {
+    background-color: #D8EDE5;
+    color: #0F5948;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.userSettingsLogoutBtn {
+    font-size: 12px;
+    color: #c0392b;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+/* Danger Zone */
+.userSettingsDangerCard {
+    background-color: #fff;
+    border: 1px solid #fce9e7;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+}
+
+.userSettingsDangerTitle {
+    font-size: 16px;
+    font-weight: 700;
+    color: #c0392b;
+    margin: 0 0 4px 0;
+    padding: 0;
+}
+
+.userSettingsDangerRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #fce9e7;
+    gap: 20px;
+}
+
+.userSettingsDangerRow:last-child {
+    border-bottom: none;
+}
+
+.userSettingsDangerRow h6 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 4px 0;
+    padding: 0;
+}
+
+.userSettingsDangerRow p {
+    font-size: 12px;
+    color: #7f7f7f;
+    margin: 0;
+    padding: 0;
+}
+
+.userSettingsDeactivateBtn {
+    background: transparent;
+    border: 1px solid #db5a30;
+    color: #db5a30;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.userSettingsDeactivateBtn:hover {
+  background-color: #c0392b;
+  border-color: #c0392b;
+  color: #ffffff;
+}
+
+.userSettingsDeleteBtn {
+    background-color: #c0392b;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+
+
+@media (max-width: 991px) {
+    .userSettingsTwoCol {
+        grid-template-columns: 1fr;
+    }
+
+    .userSettingsSidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .userSettingsSidebarItem {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 601px) {
+    .userSettingsTop h1 {
+        font-size: 22px;
+    }
+
+    .userSettingsDangerRow {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .userSettingsSidebar{
+        display: flex;
+        flex-direction: column;
+    }
+}

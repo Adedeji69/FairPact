@@ -1,0 +1,352 @@
+.partnerProfileMain {
+    background-color: #EFEFED;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.partnerProfileLayout {
+    width: 87%;
+    min-height: 93vh;
+    padding: 25px 0;
+    margin: 0 auto;
+}
+
+.partnerProfileSubText {
+    font-size: 14px;
+    color: #7f7f7f;
+    margin: 8px 0 20px 0;
+    padding: 0;
+}
+
+.partnerProfileTwoCol {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.partnerProfileSidebar {
+    background-color: #FDFBFC;
+    border: 1px solid #d1e2dd;
+    border-radius: 16px;
+    padding: 20px;
+    height: fit-content;
+}
+
+.partnerProfileAvatarSection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #d1e2dd;
+    margin-bottom: 16px;
+}
+
+.partnerProfileAvatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: #D8EDE5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #0F5948;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.partnerProfileName {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+.partnerProfileEmail {
+    font-size: 12px;
+    color: #7f7f7f;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+.partnerProfileUploadBtn {
+    background: transparent;
+    border: 1px solid #d1e2dd;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: #0F5948;
+    cursor: pointer;
+    font-weight: 500;
+    margin-top: 4px;
+}
+
+.partnerProfileUploadBtn:hover {
+    background-color: #f0f7f4;
+}
+
+.partnerProfileUnverifiedBadge {
+    background-color: #fce9e7;
+    color: #c0392b;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.partnerProfileVerifiedBadge {
+    background-color: #D8EDE5;
+    color: #0F5948;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.partnerProfileSideNav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.partnerProfileSideNavItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #555;
+    font-weight: 500;
+}
+
+.partnerProfileSideNavItem .material-symbols-outlined {
+    font-size: 20px;
+}
+
+.partnerProfileSideNavItem.activePartnerProfileNav {
+    background-color: #D8EDE5;
+    color: #0F5948;
+    font-weight: 700;
+}
+
+.partnerProfileCard {
+    background-color: #FDFBFC;
+    border: 1px solid #d1e2dd;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+}
+
+.partnerProfileCardTitle {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0 0 12px 0;
+    padding: 0;
+}
+
+.partnerProfileDivider {
+    height: 1px;
+    background-color: #d1e2dd;
+    margin-bottom: 20px;
+}
+
+.partnerProfileFormRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.partnerProfileFormGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 14px;
+}
+
+.partnerProfileFormGroup label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #555;
+}
+
+.partnerProfileFormGroup input,
+.partnerProfileFormGroup select {
+    padding: 9px 12px;
+    border: 1px solid #d1e2dd;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #1a1a1a;
+    background: #fff;
+    outline: none;
+    width: 100%;
+}
+
+.partnerProfileFormGroup input:focus,
+.partnerProfileFormGroup select:focus {
+    border-color: #0F5948;
+}
+
+.partnerProfileFormGroup input:disabled {
+    background-color: #f5f5f5;
+    color: #7f7f7f;
+    cursor: not-allowed;
+}
+
+.partnerProfileOptional {
+    font-size: 11px;
+    color: #7f7f7f;
+    font-weight: 400;
+}
+
+.partnerProfileSaveBtn {
+    background-color: #0F6E56;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 28px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 4px;
+}
+
+.partnerProfileSaveBtn:hover {
+    transform: translateY(-1px);
+}
+
+
+.partnerTypeRow {
+    display: flex;
+    gap: 10px;
+}
+
+.partnerTypeCard {
+    flex: 1;
+    border: 2px solid #d1e2dd;
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.partnerTypeCard.selectedPartnerType {
+    border-color: #0F5948;
+    background-color: #f0f7f4;
+}
+
+.partnerTypeCard .material-symbols-outlined {
+    font-size: 22px;
+    color: #0F5948;
+}
+
+.partnerTypeTitle {
+    font-size: 12px;
+    font-weight: 700;
+    margin: 0;
+    color: #333;
+}
+
+.partnerTypeDesc {
+    font-size: 11px;
+    color: #7f7f7f;
+    margin: 0;
+}
+
+/* Alerts */
+.partnerProfileBankAlert,
+.partnerProfileVerifyAlert {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background-color: #D8EDE5;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+}
+
+.partnerProfileBankAlert .material-symbols-outlined,
+.partnerProfileVerifyAlert .material-symbols-outlined {
+    font-size: 18px;
+    color: #0F5948;
+    flex-shrink: 0;
+}
+
+.partnerProfileBankAlert p,
+.partnerProfileVerifyAlert p {
+    font-size: 13px;
+    color: #0F5948;
+    margin: 0;
+    padding: 0;
+    font-weight: 500;
+}
+
+.partnerProfileFieldHint {
+    font-size: 11px;
+    color: #7f7f7f;
+    margin-top: 2px;
+}
+
+
+
+@media (max-width: 991px) {
+    .partnerProfileTwoCol {
+        grid-template-columns: 1fr;
+    }
+
+    .partnerProfileSidebar {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 20px;
+        padding: 16px;
+    }
+
+    .partnerProfileAvatarSection {
+        border-bottom: none;
+        border-right: 1px solid #d1e2dd;
+        padding-bottom: 0;
+        padding-right: 20px;
+        margin-bottom: 0;
+    }
+
+    .partnerProfileSideNav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .partnerTypeRow {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 601px) {
+    .partnerProfileFormRow {
+        grid-template-columns: 1fr;
+    }
+
+    .partnerProfileSidebar {
+        flex-direction: column;
+    }
+
+    .partnerProfileAvatarSection {
+        border-right: none;
+        border-bottom: 1px solid #d1e2dd;
+        padding-bottom: 16px;
+        padding-right: 0;
+        margin-bottom: 16px;
+    }
+}
