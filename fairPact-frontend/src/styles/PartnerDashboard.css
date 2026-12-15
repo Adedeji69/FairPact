@@ -1,5 +1,4 @@
 .partnerMain {
-    /* background-color: #f8f8f8; */
     background-color: #EFEFED;
     flex: 1;
     display: flex;
@@ -52,6 +51,7 @@
     padding: 0;
 }
 
+/* Verification banner */
 .partnerBanner {
     background-color: #daede7;
     border-radius: 15px;
@@ -70,6 +70,10 @@
     height: auto;
 }
 
+.partnerBannerIcon .material-symbols-outlined {
+    font-size: 36px;
+}
+
 .partnerBannerTitle {
     font-size: 13px;
     font-weight: 600;
@@ -83,6 +87,24 @@
     color: #7f7f7f;
     margin: 0;
     padding: 0;
+}
+
+.partnerBanner.bannerWarning {
+    background-color: #FCE9E1;
+}
+
+.partnerBanner.bannerWarning .partnerBannerTitle,
+.partnerBanner.bannerWarning .material-symbols-outlined {
+    color: #C0392B;
+}
+
+.partnerBanner.bannerPending {
+    background-color: #FDEBD0;
+}
+
+.partnerBanner.bannerPending .partnerBannerTitle,
+.partnerBanner.bannerPending .material-symbols-outlined {
+    color: #DB5A30;
 }
 
 .partnerStatsGrid {
@@ -251,6 +273,7 @@
     font-size: 22px !important;
 }
 
+/* MEDIA QUERIES */
 
 @media (max-width: 991px) {
     .partnerGreet {
@@ -276,7 +299,8 @@
     .partnerGreetLeft h1 {
         font-size: 20px;
     }
-    .partnerStatValue{
+
+    .partnerStatValue {
         font-size: 20px;
     }
 }
