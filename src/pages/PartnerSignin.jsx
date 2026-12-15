@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import "../styles/DeliverySignin.css";
+import "../styles/PartnerSignin.css";
 import logo from "../assets/logo.png";
 import * as Yup from 'yup';
 import { useFormik } from 'formik';
 
-const DeliverySignin = () => {
+const PartnerSignin = () => {
   const [showPassword, setShowPassword] = useState(false);
 
   const deliverySigninSchema = Yup.object({
@@ -181,4 +181,4 @@ const DeliverySignin = () => {
   );
 };
 
-export default DeliverySignin;
+export default PartnerSignin;

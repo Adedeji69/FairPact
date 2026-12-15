@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import "../styles/DeliverySignUp.css";
+import "../styles/PartnerSignUp.css";
 import logo from "../assets/logo.png";
 import * as Yup from "yup";
 import { useFormik } from "formik";
 
-const DeliverySignUp = () => {
+const PartnerSignUp = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
@@ -415,4 +415,4 @@ const DeliverySignUp = () => {
   );
 };
 
-export default DeliverySignUp;
+export default PartnerSignUp;

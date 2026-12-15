@@ -2,7 +2,7 @@ import { Routes, Route } from 'react-router-dom'
 import './App.css'
 
 import Homepage from './pages/Homepage'
-import DeliverySignUp from './pages/DeliverySignUp'
+import PartnerSignUp from './pages/PartnerSignUp'
 import Signin from './pages/Signin'
 import AdminSignUp from './pages/AdminSignUp'
 import SignUp from './pages/SignUp'
@@ -13,7 +13,7 @@ import Escrows from './pages/Escrows'
 import Transactions from './pages/Transactions'
 import Disputes from './pages/Disputes'
 
-import DeliverySignin from './pages/DeliverySignin'
+import PartnerSignin from './pages/PartnerSignin'
 import PartnerDashboard from './pages/PartnerDashboard'
 import PartnerDeliveries from './pages/PartnerDeliveries'
 import PartnerEarnings from './pages/PartnerEarnings'
@@ -42,8 +42,8 @@ function App() {
 
       <Route path='/admin/signup' element={<AdminSignUp />} />
       <Route path='/signup' element={<SignUp />} />
-      <Route path='/partner/signup' element={<DeliverySignUp />} />
-      <Route path='/partner/signin' element={<DeliverySignin />} />
+      <Route path='/partner/signup' element={<PartnerSignUp />} />
+      <Route path='/partner/signin' element={<PartnerSignin />} />
       <Route path='/admin/signin' element={<AdminSignin />} />
       <Route path='/signin' element={<Signin />} />
 
