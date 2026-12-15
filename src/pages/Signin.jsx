@@ -3,9 +3,35 @@ import { Link } from "react-router-dom";
 import "../styles/Signin.css";
 import logo from "../assets/logo.png";
 import shield from "../assets/hero-content-shield.png";
+import * as Yup from "yup";
+import { useFormik } from "formik";
 
 const Signin = () => {
   const [showPassword, setShowPassword] = useState(false);
+
+  const signinSchema = Yup.object({
+    email: Yup.string()
+      .email("Enter a valid email")
+      .required("Email is required"),
+
+    password: Yup.string().required("Password is required"),
+  });
+
+  const formik = useFormik({
+    initialValues: {
+      email: "",
+      password: "",
+    },
+    validationSchema: signinSchema,
+    onSubmit: (values) => {
+      console.log("logging in:", values);
+    },
+  });
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log("Form submitted");
+  };
 
   return (
     <div className="signinPage">
@@ -40,7 +66,7 @@ const Signin = () => {
             <div className="feat">
               <div className="icon">
                 <span
-                  class="material-symbols-outlined"
+                  className="material-symbols-outlined"
                   style={{ color: "#0f6e56", fontSize: "35px" }}
                 >
                   delivery_truck_speed
@@ -85,54 +111,88 @@ const Signin = () => {
               <p>Sign in to your fairPact account.</p>
             </div>
 
-            <div className="signinInputs">
-              <div className="inputsField">
-                <label htmlFor="Email">Email</label>
-                <input type="email" placeholder="Enter Your Email" />
-              </div>
-
-              <div className="inputsField">
-                <label htmlFor="password">Password</label>
-                <div className="passwordWrapper">
+            <form onSubmit={formik.handleSubmit}>
+              <div className="signinInputs">
+                <div className="inputsField">
+                  <label htmlFor="Email">Email</label>
                   <input
-                    type={showPassword ? "text" : "password"}
-                    placeholder="Enter Your Password"
+                    name="email"
+                    type="email"
+                    placeholder="Enter Your Email"
+                    value={formik.values.email}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
                   />
-                  <span
-                    className="eyeIcon"
-                    onClick={() => setShowPassword(!showPassword)}
-                  >
-                    <span className="material-symbols-outlined" style={{fontSize: '16px'}}>
-                      {showPassword ? "visibility_off" : "visibility"}
+
+                  {formik.touched.email && formik.errors.email && (
+                    <p>{formik.errors.email}</p>
+                  )}
+                </div>
+
+                <div className="inputsField">
+                  <label htmlFor="password">Password</label>
+                  <div className="passwordWrapper">
+                    <input
+                      name="password"
+                      type={showPassword ? "text" : "password"}
+                      placeholder="Enter Your Password"
+                      value={formik.values.password}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                    />
+                    <span
+                      className="eyeIcon"
+                      onClick={() => setShowPassword(!showPassword)}
+                    >
+                      <span
+                        className="material-symbols-outlined"
+                        style={{ fontSize: "16px" }}
+                      >
+                        {showPassword ? "visibility_off" : "visibility"}
+                      </span>
                     </span>
-                  </span>
+
+                    {formik.touched.password && formik.errors.password && (
+                      <p>{formik.errors.password}</p>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="remember">
-              <div className="rememberInputs">
-                <input type="checkbox" name="rememberUser" id="rememberUser" />
-                <label htmlFor="rememberUser" style={{ fontSize: "14px" }}>
-                  Remember me
-                </label>
+              <div className="remember">
+                <div className="rememberInputs">
+                  <input
+                    type="checkbox"
+                    name="rememberUser"
+                    id="rememberUser"
+                  />
+                  <label htmlFor="rememberUser" style={{ fontSize: "14px" }}>
+                    Remember me
+                  </label>
+                </div>
+
+                <p>Forgot password?</p>
               </div>
 
-              <p>Forgot password?</p>
-            </div>
-
-            <button className="signinBtn">Sign In</button>
+              <button type="submit" className="signinBtn">
+                Sign In
+              </button>
+            </form>
 
             <p className="signinBottom">
               Don't have an account?{" "}
               <Link
                 to="/signup"
-                style={{ textDecoration: "none", color: "#0F5948", display: 'inline-block', transition: 'transform 0.2s ease' }}
+                style={{
+                  textDecoration: "none",
+                  color: "#0F5948",
+                  display: "inline-block",
+                  transition: "transform 0.2s ease",
+                }}
               >
                 Sign Up
               </Link>
             </p>
-            
           </div>
         </div>
       </div>

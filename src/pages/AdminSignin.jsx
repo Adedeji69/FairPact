@@ -2,14 +2,31 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/AdminSignin.css";
 import logo from "../assets/logo.png";
+import * as Yup from "yup";
+import { useFormik } from "formik";
 
 const AdminSignin = () => {
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log("Admin signin submitted");
-  };
+  const adminSigninSchema = Yup.object({
+    email: Yup.string()
+      .email("Enter a Valid Email")
+      .required("Email is required"),
+
+    password: Yup.string().required("Password is required"),
+  });
+
+  const formik = useFormik({
+    initialValues: {
+      email: "",
+      password: "",
+    },
+
+    validationSchema: adminSigninSchema,
+    onSubmit: (values) => {
+      console.log("logging in:", values);
+    },
+  });
 
   return (
     <div className="adminSigninPage">
@@ -82,45 +99,61 @@ const AdminSignin = () => {
         </div>
 
         <div className="adminSigninRight">
-          
-
           <div className="adminSigninCard">
-
             <div className="adminSigninMobileLogo">
-            <img src={logo} alt="logo" />
-          </div>
-          
+              <img src={logo} alt="logo" />
+            </div>
+
             <div className="adminSigninWelcome">
               <h4>Admin sign in</h4>
               <p>Access the FairPact administration workspace.</p>
             </div>
 
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={formik.handleSubmit}>
               <div className="adminSigninInputField">
                 <label htmlFor="adminEmail">Work email</label>
                 <input
+                  name="email"
                   type="email"
                   id="adminEmail"
-                  placeholder="Enter your admin email"
+                  placeholder="Enter Your Email"
+                  value={formik.values.email}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
                 />
+
+                {formik.touched.email && formik.errors.email && (
+                  <p>{formik.errors.email}</p>
+                )}
               </div>
 
               <div className="adminSigninInputField">
                 <label htmlFor="adminPassword">Password</label>
                 <div className="adminSigninPasswordWrapper">
                   <input
+                  name="password"
                     type={showPassword ? "text" : "password"}
                     id="adminPassword"
-                    placeholder="Enter your password"
+                    placeholder="Enter Your Password"
+                    value={formik.values.password}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
                   />
                   <span
                     className="adminSigninEyeIcon"
                     onClick={() => setShowPassword(!showPassword)}
                   >
-                    <span className="material-symbols-outlined" style={{fontSize: '20px'}}>
+                    <span
+                      className="material-symbols-outlined"
+                      style={{ fontSize: "20px" }}
+                    >
                       {showPassword ? "visibility_off" : "visibility"}
                     </span>
                   </span>
+
+                  {formik.touched.value && formik.errors.password && (
+                  <p>{formik.errors.password}</p>
+                  )}
                 </div>
               </div>
 

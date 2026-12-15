@@ -2,14 +2,31 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/DeliverySignin.css";
 import logo from "../assets/logo.png";
+import * as Yup from 'yup';
+import { useFormik } from 'formik';
 
 const DeliverySignin = () => {
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log("Delivery signin submitted");
-  };
+  const deliverySigninSchema = Yup.object({
+    email: Yup.string()
+    .email("Enter a valid email")
+    .required('Email is required'),
+
+    password: Yup.string()
+    .required('Password is required')
+  })
+
+  const formik = useFormik({
+    initialValues: {
+      email: "",
+      password:""
+    },
+    validationSchema: deliverySigninSchema,
+    onSubmit: (values) => {
+      console.log("logging in:", values)  
+    }
+  });
 
   return (
     <div className="delSigninPage">
@@ -90,23 +107,35 @@ const DeliverySignin = () => {
               <p>Access your logistics dashboard.</p>
             </div>
 
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={formik.handleSubmit}>
               <div className="delSigninInputField">
                 <label htmlFor="delEmail">Email or phone number</label>
                 <input
+                name="email"
                   type="text"
                   id="delEmail"
                   placeholder="Enter your email or phone number"
+                  value={formik.values.email}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
                 />
+
+                {formik.touched.email && formik.errors.email && (
+                    <p>{formik.errors.email}</p>
+                )}
               </div>
 
               <div className="delSigninInputField">
                 <label htmlFor="delPassword">Password</label>
                 <div className="delSigninPasswordWrapper">
                   <input
+                  name="password"
                     type={showPassword ? "text" : "password"}
                     id="delPassword"
                     placeholder="Enter your password"
+                    value={formik.values.password}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
                   />
                   <span
                     className="delSigninEyeIcon"
@@ -116,6 +145,10 @@ const DeliverySignin = () => {
                       {showPassword ? "visibility_off" : "visibility"}
                     </span>
                   </span>
+
+                  {formik.touched.password && formik.errors.password && (
+                    <p>{formik.errors.password}</p>
+                  )}
                 </div>
               </div>
 
