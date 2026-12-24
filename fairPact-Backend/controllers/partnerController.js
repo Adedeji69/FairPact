@@ -1,4 +1,4 @@
-const bcrypt = required("bcrypt");
+const bcrypt = require("bcrypt");
 const Partner = require("../models/partner");
 
 const registerPartner = async (req, res) => {

@@ -1,11 +1,14 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "../styles/PartnerSignin.css";
 import logo from "../assets/logo.png";
 import * as Yup from 'yup';
 import { useFormik } from 'formik';
+import axios from "axios";
 
 const PartnerSignin = () => {
+  const navigate = useNavigate();
+
   const [showPassword, setShowPassword] = useState(false);
 
   const deliverySigninSchema = Yup.object({
@@ -23,8 +26,19 @@ const PartnerSignin = () => {
       password:""
     },
     validationSchema: deliverySigninSchema,
-    onSubmit: (values) => {
-      console.log("logging in:", values)  
+    onSubmit: async (values) => {
+      const payload = {
+        email: values.email,
+        password: values.password
+      };
+
+      try {
+        axios.post("http://localhost:5000/partners/signin", payload);
+        console.log("logging in:", values)  
+        navigate("/partner/dashboard");
+      } catch (error) {
+        console.log(error.response.data.error);
+      }
     }
   });
 
@@ -168,7 +182,7 @@ const PartnerSignin = () => {
             <p className="delSigninBottom">
               Don't have an account?{" "}
               <Link
-                to="/signup/delivery"
+                to="/partner/signup"
                 style={{ textDecoration: "none", color: "#0F5948" }}
               >
                 Create account

@@ -15,7 +15,9 @@ const partnerrouter = require("./routes/partnerRoutes");
 
 const app = express();
 
-
+app.use(cors({
+origin: "http://localhost:5173",
+}));
 app.set("view engine", "ejs")
 
 app.use(express.json())
