@@ -1,31 +1,44 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "../styles/PartnerSignUp.css";
 import logo from "../assets/logo.png";
 import * as Yup from "yup";
 import { useFormik } from "formik";
+import axios from "axios";
 
 const PartnerSignUp = () => {
+  const navigate = useNavigate();
+
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const deliverySignupSchema = Yup.object({
-    partnerType: Yup.string().oneOf(["individual", "company"]).required(),
+    partnerType: Yup.string()
+      .oneOf(["individual", "company"])
+      .required("Please select a partner type"),
 
-    name: Yup.string().when("partnerType", (partnerType, schema) => {
-      const type = Array.isArray(partnerType) ? partnerType[0] : partnerType;
-      return type === "company"
-        ? schema
-            .trim()
-            .min(2, "Company name is too short")
-            .required("Company name is required")
-        : schema
-            .trim()
-            .min(2, "Name is too short")
-            .required("Full name is required");
+    fullName: Yup.string().when("partnerType", {
+      is: "individual",
+      then: (schema) =>
+        schema
+          .trim()
+          .min(2, "Name is too short")
+          .required("Full name is required"),
+      otherwise: (schema) => schema.notRequired(),
+    }),
+
+    companyName: Yup.string().when("partnerType", {
+      is: "company",
+      then: (schema) =>
+        schema
+          .trim()
+          .min(2, "Company name is too short")
+          .required("Company name is required"),
+      otherwise: (schema) => schema.notRequired(),
     }),
 
     email: Yup.string()
+      .trim()
       .email("Enter a valid email address")
       .required("Email is required"),
 
@@ -45,7 +58,7 @@ const PartnerSignUp = () => {
         /^(?=.*[A-Z])(?=.*\d).{8,}$/,
         "Must be 8 or more characters, with an uppercase letter and a number",
       )
-      .required("password is required"),
+      .required("Password is required"),
 
     confirmPassword: Yup.string()
       .oneOf([Yup.ref("password")], "Passwords do not match")
@@ -55,7 +68,8 @@ const PartnerSignUp = () => {
   const formik = useFormik({
     initialValues: {
       partnerType: "individual",
-      name: "",
+      fullName: "",
+      companyName: "",
       email: "",
       phone: "",
       state: "",
@@ -63,15 +77,46 @@ const PartnerSignUp = () => {
       password: "",
       confirmPassword: "",
     },
+
     validationSchema: deliverySignupSchema,
-    onSubmit: (values) => {
-      // Backend isn't ready yet. Later this will call the signup API
-      // and then show the OTP screen.
-      console.log("Delivery signup values:", values);
+
+    onSubmit: async (values) => {
+      const payload = {
+        partnerType: values.partnerType,
+        email: values.email,
+        phone: values.phone,
+        state: values.state,
+        city: values.city,
+        password: values.password,
+        confirmPassword: values.confirmPassword,
+      };
+
+      if (values.partnerType === "individual") {
+        payload.fullName = values.fullName.trim();
+      } else {
+        payload.companyName = values.companyName.trim();
+      }
+
+      try {
+        const response = await axios.post(
+          "http://localhost:5000/partners/signup",
+          payload,
+        );
+
+        console.log("Partner registered successfully:", response.data);
+
+        navigate("/partner/signin");
+      } catch (error) {
+        console.error(
+          "Partner registration failed:",
+          error.response?.data || error.message,
+        );
+      }
     },
   });
 
   const isCompany = formik.values.partnerType === "company";
+  const nameField = isCompany ? "companyName" : "fullName";
 
   return (
     <div className="deliverySignupPage">
@@ -88,6 +133,7 @@ const PartnerSignUp = () => {
               Become a Fair<span style={{ color: "#0F5948" }}>Pact</span>{" "}
               Delivery Partner
             </h2>
+
             <p>
               Register as an individual rider or logistics company and manage
               deliveries for fairPact escrow.
@@ -104,6 +150,7 @@ const PartnerSignUp = () => {
                   delivery_truck_speed
                 </span>
               </div>
+
               <div className="deliveryFeatText">
                 <h5>Flexible Opportunities</h5>
                 <p>Take delivery jobs in your service areas.</p>
@@ -119,6 +166,7 @@ const PartnerSignUp = () => {
                   verified
                 </span>
               </div>
+
               <div className="deliveryFeatText">
                 <h5>Verified & Trusted</h5>
                 <p>Get verified and build your reputation.</p>
@@ -134,6 +182,7 @@ const PartnerSignUp = () => {
                   payments
                 </span>
               </div>
+
               <div className="deliveryFeatText">
                 <h5>Timely Earnings</h5>
                 <p>Get paid for completed deliveries, on time.</p>
@@ -160,9 +209,12 @@ const PartnerSignUp = () => {
             <form onSubmit={formik.handleSubmit} noValidate>
               <div className="deliveryInputField">
                 <label>Partner Type</label>
+
                 <div className="partnerTypeWrapper">
                   <div
-                    className={`partnerTypeCard ${!isCompany ? "activePartner" : ""}`}
+                    className={`partnerTypeCard ${
+                      !isCompany ? "activePartner" : ""
+                    }`}
                     onClick={() =>
                       formik.setFieldValue("partnerType", "individual")
                     }
@@ -173,6 +225,7 @@ const PartnerSignUp = () => {
                     >
                       directions_bike
                     </span>
+
                     <div>
                       <p className="partnerTypeTitle">Individual Rider</p>
                       <p className="partnerTypeDesc">
@@ -182,7 +235,9 @@ const PartnerSignUp = () => {
                   </div>
 
                   <div
-                    className={`partnerTypeCard ${isCompany ? "activePartner" : ""}`}
+                    className={`partnerTypeCard ${
+                      isCompany ? "activePartner" : ""
+                    }`}
                     onClick={() =>
                       formik.setFieldValue("partnerType", "company")
                     }
@@ -193,6 +248,7 @@ const PartnerSignUp = () => {
                     >
                       business
                     </span>
+
                     <div>
                       <p className="partnerTypeTitle">Logistics Company</p>
                       <p className="partnerTypeDesc">
@@ -204,35 +260,40 @@ const PartnerSignUp = () => {
               </div>
 
               <div className="deliveryInputField">
-                <label htmlFor="name">
+                <label htmlFor={nameField}>
                   {isCompany ? "Company Name" : "Full Name"}
                 </label>
+
                 <div className="deliveryInputWrapper">
                   <span className="material-symbols-outlined deliveryInputIcon">
                     {isCompany ? "business" : "person"}
                   </span>
+
                   <input
                     type="text"
-                    id="name"
+                    id={nameField}
                     placeholder={
                       isCompany
                         ? "Enter your company name"
                         : "Enter your full name"
                     }
-                    {...formik.getFieldProps("name")}
+                    {...formik.getFieldProps(nameField)}
                   />
                 </div>
-                {formik.touched.name && formik.errors.name && (
-                  <p className="deliveryError">{formik.errors.name}</p>
+
+                {formik.touched[nameField] && formik.errors[nameField] && (
+                  <p className="deliveryError">{formik.errors[nameField]}</p>
                 )}
               </div>
 
               <div className="deliveryInputField">
                 <label htmlFor="email">Email Address</label>
+
                 <div className="deliveryInputWrapper">
                   <span className="material-symbols-outlined deliveryInputIcon">
                     mail
                   </span>
+
                   <input
                     type="email"
                     id="email"
@@ -240,6 +301,7 @@ const PartnerSignUp = () => {
                     {...formik.getFieldProps("email")}
                   />
                 </div>
+
                 {formik.touched.email && formik.errors.email && (
                   <p className="deliveryError">{formik.errors.email}</p>
                 )}
@@ -247,11 +309,13 @@ const PartnerSignUp = () => {
 
               <div className="deliveryInputField">
                 <label htmlFor="phone">Phone Number</label>
+
                 <div className="deliveryPhoneWrapper">
                   <input
                     name="phone"
                     type="tel"
                     id="phone"
+                    inputMode="numeric"
                     maxLength={11}
                     placeholder="Enter Your Phone Number"
                     value={formik.values.phone}
@@ -262,6 +326,7 @@ const PartnerSignUp = () => {
                     }}
                   />
                 </div>
+
                 {formik.touched.phone && formik.errors.phone && (
                   <p className="deliveryError">{formik.errors.phone}</p>
                 )}
@@ -270,10 +335,12 @@ const PartnerSignUp = () => {
               <div className="deliveryFormRow">
                 <div className="deliveryInputField">
                   <label htmlFor="state">State</label>
+
                   <div className="deliveryInputWrapper">
                     <span className="material-symbols-outlined deliveryInputIcon">
                       location_on
                     </span>
+
                     <select id="state" {...formik.getFieldProps("state")}>
                       <option value="">Select your state</option>
                       <option value="abia">Abia</option>
@@ -315,6 +382,7 @@ const PartnerSignUp = () => {
                       <option value="fct">FCT Abuja</option>
                     </select>
                   </div>
+
                   {formik.touched.state && formik.errors.state && (
                     <p className="deliveryError">{formik.errors.state}</p>
                   )}
@@ -322,10 +390,12 @@ const PartnerSignUp = () => {
 
                 <div className="deliveryInputField">
                   <label htmlFor="city">City</label>
+
                   <div className="deliveryInputWrapper">
                     <span className="material-symbols-outlined deliveryInputIcon">
                       location_city
                     </span>
+
                     <input
                       type="text"
                       id="city"
@@ -333,6 +403,7 @@ const PartnerSignUp = () => {
                       {...formik.getFieldProps("city")}
                     />
                   </div>
+
                   {formik.touched.city && formik.errors.city && (
                     <p className="deliveryError">{formik.errors.city}</p>
                   )}
@@ -341,16 +412,19 @@ const PartnerSignUp = () => {
 
               <div className="deliveryInputField">
                 <label htmlFor="password">Password</label>
+
                 <div className="deliveryPasswordWrapper">
                   <span className="material-symbols-outlined deliveryInputIcon">
                     lock
                   </span>
+
                   <input
                     type={showPassword ? "text" : "password"}
                     id="password"
                     placeholder="Create a password (Min 8)"
                     {...formik.getFieldProps("password")}
                   />
+
                   <span
                     className="deliveryEyeIcon"
                     onClick={() => setShowPassword(!showPassword)}
@@ -360,6 +434,7 @@ const PartnerSignUp = () => {
                     </span>
                   </span>
                 </div>
+
                 {formik.touched.password && formik.errors.password && (
                   <p className="deliveryError">{formik.errors.password}</p>
                 )}
@@ -367,16 +442,19 @@ const PartnerSignUp = () => {
 
               <div className="deliveryInputField">
                 <label htmlFor="confirmPassword">Confirm Password</label>
+
                 <div className="deliveryPasswordWrapper">
                   <span className="material-symbols-outlined deliveryInputIcon">
                     lock
                   </span>
+
                   <input
                     type={showConfirmPassword ? "text" : "password"}
                     id="confirmPassword"
                     placeholder="Confirm your password"
                     {...formik.getFieldProps("confirmPassword")}
                   />
+
                   <span
                     className="deliveryEyeIcon"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
@@ -386,6 +464,7 @@ const PartnerSignUp = () => {
                     </span>
                   </span>
                 </div>
+
                 {formik.touched.confirmPassword &&
                   formik.errors.confirmPassword && (
                     <p className="deliveryError">
