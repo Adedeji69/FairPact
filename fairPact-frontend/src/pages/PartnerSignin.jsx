@@ -2,8 +2,8 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "../styles/PartnerSignin.css";
 import logo from "../assets/logo.png";
-import * as Yup from 'yup';
-import { useFormik } from 'formik';
+import * as Yup from "yup";
+import { useFormik } from "formik";
 import axios from "axios";
 
 const PartnerSignin = () => {
@@ -13,33 +13,39 @@ const PartnerSignin = () => {
 
   const deliverySigninSchema = Yup.object({
     email: Yup.string()
-    .email("Enter a valid email")
-    .required('Email is required'),
+      .email("Enter a valid email")
+      .required("Email is required"),
 
-    password: Yup.string()
-    .required('Password is required')
-  })
+    password: Yup.string().required("Password is required"),
+  });
 
   const formik = useFormik({
     initialValues: {
       email: "",
-      password:""
+      password: "",
     },
     validationSchema: deliverySigninSchema,
     onSubmit: async (values) => {
       const payload = {
         email: values.email,
-        password: values.password
+        password: values.password,
       };
 
       try {
-        axios.post("http://localhost:5000/partners/signin", payload);
-        console.log("logging in:", values)  
+        await axios.post("http://localhost:5000/partners/login", payload);
+        console.log("login successful");
         navigate("/partner/dashboard");
       } catch (error) {
-        console.log(error.response.data.error);
+        console.log(error);
+        alert(error.response?.data?.error || "Something went wrong");
+
+        if (error.response?.status === 403) {
+          navigate("/partner/signup/verify-otp", {
+            state: { email: values.email },
+          });
+        }
       }
-    }
+    },
   });
 
   return (
@@ -125,7 +131,7 @@ const PartnerSignin = () => {
               <div className="delSigninInputField">
                 <label htmlFor="delEmail">Email or phone number</label>
                 <input
-                name="email"
+                  name="email"
                   type="text"
                   id="delEmail"
                   placeholder="Enter your email or phone number"
@@ -135,7 +141,7 @@ const PartnerSignin = () => {
                 />
 
                 {formik.touched.email && formik.errors.email && (
-                    <p>{formik.errors.email}</p>
+                  <p>{formik.errors.email}</p>
                 )}
               </div>
 
@@ -143,7 +149,7 @@ const PartnerSignin = () => {
                 <label htmlFor="delPassword">Password</label>
                 <div className="delSigninPasswordWrapper">
                   <input
-                  name="password"
+                    name="password"
                     type={showPassword ? "text" : "password"}
                     id="delPassword"
                     placeholder="Enter your password"
@@ -155,7 +161,10 @@ const PartnerSignin = () => {
                     className="delSigninEyeIcon"
                     onClick={() => setShowPassword(!showPassword)}
                   >
-                    <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>
+                    <span
+                      className="material-symbols-outlined"
+                      style={{ fontSize: "20px" }}
+                    >
                       {showPassword ? "visibility_off" : "visibility"}
                     </span>
                   </span>
