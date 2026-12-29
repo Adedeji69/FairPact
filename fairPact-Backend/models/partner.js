@@ -10,11 +10,10 @@ const partnerSchema = new mongoose.Schema({
     password: { type: String, required: true, minLength: 8, },
     state: { type: String, trim: true },
     city: { type: String, trim: true },
-    gender: { 
-        type: String, 
-        enum: ["male", "female", "other"]
-        },
-
+    gender: { type: String, enum: ["male", "female", "other"]},
+    otp: { type: String},
+    otpExpiry: { type: Date},
+    isOtpVerified: { type: Boolean, default: false}, 
     avatar: {type: String}
     },
     { timestamps: true },

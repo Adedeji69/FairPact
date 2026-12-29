@@ -80,7 +80,9 @@ const PartnerSignUp = () => {
 
     validationSchema: deliverySignupSchema,
 
-    onSubmit: async (values) => {
+    onSubmit: async (values, { setStatus }) => {
+      setStatus("");
+
       const payload = {
         partnerType: values.partnerType,
         email: values.email,
@@ -98,18 +100,22 @@ const PartnerSignUp = () => {
       }
 
       try {
-        const response = await axios.post(
-          "http://localhost:5000/partners/signup",
-          payload,
-        );
-
-        console.log("Partner registered successfully:", response.data);
-
-        navigate("/partner/signin");
+        await axios.post("http://localhost:5000/partners/signup", payload);
+        navigate("/partner/signup/verify-otp", {
+          state: {
+            email: values.email,
+          },
+        });
+        console.log("sign up successful");
       } catch (error) {
         console.error(
-          "Partner registration failed:",
+          "Partner sign up failed:",
+          error.response?.status,
           error.response?.data || error.message,
+        );
+
+        setStatus(
+          error.response?.data?.error || "Sign up failed. Please try again.",
         );
       }
     },
@@ -473,8 +479,16 @@ const PartnerSignUp = () => {
                   )}
               </div>
 
-              <button type="submit" className="deliverySignupBtn">
-                Create Account
+              {formik.status && (
+                <p className="deliveryError">{formik.status}</p>
+              )}
+
+              <button
+                type="submit"
+                className="deliverySignupBtn"
+                disabled={formik.isSubmitting}
+              >
+                {formik.isSubmitting ? "Creating account..." : "Create Account"}
               </button>
             </form>
 
